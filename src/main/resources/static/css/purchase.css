@@ -1,0 +1,95 @@
+.extra-small {
+  font-size: 0.75rem;
+}
+
+.item-card {
+  border: 1px solid #e0e0e0;
+  border-radius: 8px;
+  background-color: #fafafa;
+}
+
+.btn-group .btn-check:checked+.btn-outline-success {
+  background-color: #056839 !important;
+  color: white !important;
+  border-color: #056839 !important;
+}
+
+.btn-outline-success {
+  border-color: #e0e0e0;
+  color: #333;
+}
+
+.btn-warning {
+  background-color: #f59e0b;
+  border-color: #f59e0b;
+}
+
+.btn-warning:hover {
+  background-color: #d97706;
+  border-color: #d97706;
+}
+
+/* GRN form: payment toggle buttons - inactive/active states match the
+   reference design (green "Paid Cash Now", orange "On Credit (supplier)") */
+.payment-toggle-btn {
+  width: 100%;
+  padding: 0.6rem 1rem;
+  border-radius: 6px;
+  border: 1px solid #e0e0e0;
+  background-color: #fff;
+  color: #333;
+  font-weight: bold;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+#paidBtn.active {
+  background-color: #056839;
+  border-color: #056839;
+  color: #fff;
+}
+
+#creditBtn.active {
+  background-color: #f59e0b;
+  border-color: #f59e0b;
+  color: #fff;
+}
+
+/* GRN form: items subtotal / total summary box */
+.grn-totals-box {
+  margin: 0.75rem 0.5rem;
+  padding: 0.75rem 1rem;
+  border-radius: 6px;
+  background-color: #f5f5f5;
+  border: 1px solid #e0e0e0;
+}
+
+.grn-totals-box>div {
+  padding: 0.15rem 0;
+}
+
+/* GRN form: primary save action, matching the reference's orange button */
+.grn-save-btn {
+  background-color: #f59e0b;
+  border-color: #f59e0b;
+  color: #fff;
+}
+
+.grn-save-btn:hover {
+  background-color: #d97706;
+  border-color: #d97706;
+  color: #fff;
+}
+
+/* meken table eke height ekai scrollable karala denwa  */
+.porder-table-scroll {
+  max-height: 290px;
+  /* ~1 header row + 5 data rows; adjust if needed */
+  overflow-y: auto;
+  /* margin: 0.5rem; */
+}
+
+.porder-table-scroll thead th {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+}

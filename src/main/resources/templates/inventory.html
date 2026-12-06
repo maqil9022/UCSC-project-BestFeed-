@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Best Feed</title>
+    <link rel="icon" href="images/bgfd.png">
+    <link rel="stylesheet" href="bootstrap-5.3.7-dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="CSS/main.css">
+    <link rel="stylesheet" href="CSS/inventory.css">
+    <link rel="stylesheet" href="fontawesome-free-7.0.0-web/css/all.min.css">
+</head>
+
+<body>
+
+
+
+
+    <!-- The sidebar -->
+    <div class="sidebar">
+        <img src="images/bflogo.png" alt="" style="width: 100%;">
+        <a href="/dashboard"><i class="fa fa-fw fa-home"></i> Dashboard</a>
+        <a href="/cashier"><i class="fa-solid fa-cash-register"></i> Cashier</a>
+        <a href="/customers"><i class="fa fa-fw fa-user"></i> Customers</a>
+        <a href="/inventory"><i class="fa fa-fw fa-envelope"></i> Inventory</a>
+        <a href="/item"><i class="fa fa-fw fa-warehouse"></i> Items</a>
+        <a href="/sales"><i class="fa fa-fw fa-clipboard-check"></i> Sales</a>
+        <a href="/supplier"><i class="fa-solid fa-boxes-packing"></i> Suppliers</a>
+        <a href="/users"><i class="fa fa-fw fa-users"></i> Users</a>
+        <a href="/privilage"><i class="fa-solid fa-key"></i> Privilages</a>
+        <a href="/animals"><i class="fa-solid fa-paw"></i> Animals</a>
+        <a href="/purchase"><i class="fa-solid fa-store"></i> Purchase</a>
+
+    </div>
+
+    <div class="div row m-2">
+        <div class="col">
+            <div class="title">
+                <h2 style="color: aliceblue;"><i class="fa fa-fw fa-envelope fa-lg"></i>Inventory</h2>
+            </div>
+        </div>
+        <div class="col-5 text-end">
+            <!-- <h2 style="color: rgb(14, 98, 171);" class="form-control fw-bold "><i
+                    class="fa-solid fa-circle-user fa-2xl"></i>Admin<i class="fa-solid fa-angles-down fa-lg"></i></h2> -->
+            <div class="dropdown">
+                <button onclick="myFunction()" class="dropbtn">
+                    <h2 class="m-2">
+                        <i class="fa-solid fa-circle-user "></i> Admin
+                        
+                        <i class="fa-solid fa-angles-down "></i>
+                    </h2>
+                </button>
+                <div id="myDropdown" class="dropdown-content">
+                    <a href="#">Link 1</a>
+                    <a href="#">Link 2</a>
+                    <a href="#">Log out <i class="fa-solid fa-right-from-bracket"></i></a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class=" card border-light  rounded-5 " id="pcard">
+
+        
+        <div class="row m-3 p-2">
+            <div class="col">
+                <h2>Inventory</h2>
+            </div>
+            <div class="col">
+                <div class="row text-end">
+                    <input type="search" name="" id="" placeholder="search..." class="form-control">
+                </div>
+            </div>
+            <table class="table table-hover table-striped m-2 ">
+                <tr class="table-dark ">
+                    <td>No</td>
+                    <td>Category</td>
+                    <td>Item Name</td>
+                    <td>Quantity</td>
+                    <td>Expiary Date</td>
+                    <td>Modify</td>
+
+                </tr>
+                <tbody id="inventorytable">
+
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <script src="bootstrap-5.3.7-dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/jquery-3.7.1.min.js"></script>
+    <script src="js/main.js"></script>
+    <script src="js/inventory.js"></script>
+</body>
+
+</html>

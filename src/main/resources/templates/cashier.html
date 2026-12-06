@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Best Feed</title>
+    <link rel="icon" href="../Resources/images/bgfd.png">
+    <link rel="stylesheet" href="../Resources/bootstrap-5.3.7-dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="../Static/CSS/main.css">
+    <link rel="stylesheet" href="../Static/CSS/cashier.css">
+    <link rel="stylesheet" href="../Resources/fontawesome-free-7.0.0-web/css/all.min.css">
+</head>
+
+<body>
+
+    <!-- The sidebar -->
+    <div class="sidebar">
+        <img src="../Resources/images/bflogo.png" alt="" style="width: 100%;">
+        <a href="dashboard.html"><i class="fa fa-fw fa-home"></i> Dashboard</a>
+        <a href="cashier.html"><i class="fa-solid fa-cash-register"></i> Invoice</a>
+        <a href="customers.html"><i class="fa fa-fw fa-user"></i> Customers</a>
+        <a href="inventory.html"><i class="fa fa-fw fa-envelope"></i> Inventory</a>
+        <a href="/item"><i class="fa fa-fw fa-warehouse"></i> Items</a>
+        <a href="sales.html"><i class="fa fa-fw fa-clipboard-check"></i> Sales</a>
+        <a href="/supplier"><i class="fa-solid fa-boxes-packing"></i> Suppliers</a>
+        <a href="users.html"><i class="fa fa-fw fa-users"></i> Users</a>
+        <a href="privilage.html"><i class="fa-solid fa-key"></i> Privilages</a>
+        <a href="animals.html"><i class="fa-solid fa-paw"></i> Animals</a>
+        <a href="/purchase"><i class="fa-solid fa-store"></i> Purchase</a>
+    </div>
+
+
+    <div class="div row m-2">
+        <div class="col">
+            <div class="title">
+                <h2 style="color: aliceblue;"><i class="fa-solid fa-cash-register fa-lg"></i>Invoice</h2>
+            </div>
+        </div>
+        <div class="col-5 text-end">
+            <!-- <h2 style="color: rgb(14, 98, 171);" class="form-control fw-bold "><i
+                    class="fa-solid fa-circle-user fa-2xl"></i>Admin<i class="fa-solid fa-angles-down fa-lg"></i></h2> -->
+            <div class="dropdown">
+                <button onclick="myFunction()" class="dropbtn">
+                    <h2 class="m-2">
+                        <i class="fa-solid fa-circle-user "></i> Admin
+
+                        <i class="fa-solid fa-angles-down "></i>
+                    </h2>
+                </button>
+                <div id="myDropdown" class="dropdown-content">
+                    <a href="#">Link 1</a>
+                    <a href="#">Link 2</a>
+                    <a href="#">Log out <i class="fa-solid fa-right-from-bracket"></i></a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <div class=" card border-light  rounded-5 " id="pcard">
+        <div class="row m-2">
+            <div class="col-4"><label for="">Customer Name: <input type="text" class="form-control"></label></div>
+            <div class="col-8 text-end"><label for="">Invoice no: <input type="text" class="form-control "></label>
+                <label for="">date <input type="text" name="" id="" class="form-control"></label>
+            </div>
+        </div>
+        <div class="row m-2">
+            <div class="col"><label for="">Catogary:
+                    <select name="" id="" class="form-select">
+                        <option value="" disabled selected>Select Catogary</option>
+                        <option value="">Food</option>
+                        <option value="">Pharmaceuticals</option>
+                        <option value="">Equipments</option>
+                    </select>
+                </label>
+            </div>
+            <!-- <div class="col"><label for="">Qty: <input type="text" class="form-control"></label></div> -->
+            <div class="col ">
+                <label for="">Animal:
+                    <select name="" id="" class="form-select">
+                        <option value="" disabled selected>Select Animal</option>
+                        <option value="">Food</option>
+                        <option value="">Pharmaceuticals</option>
+                        <option value="">Equipments</option>
+                    </select>
+                </label>
+            </div>
+            <div class="col m-4">
+                <input type="search" name="" id="" placeholder="search Item by name.." class="form-control">
+            </div>
+        </div>
+        <!-- <div class="row m-2 text-end">
+            <div class="col-2 text-end">
+                <div><button type="button"><i class="fa fa-fw fa-add"></i> Add</button></div>
+            </div>
+            <div class="col-10 text-end">
+                <div><button type="reset"> Cancel</button></div>
+
+            </div>
+
+        </div> -->
+        <div class="row m-2">
+            <div class="panel">
+                <table class="table  table-striped table-hover ">
+                    <tr>
+                        <th>Item Desctiption</th>
+                        <th>price</th>
+                        <th>Add</th>
+                    </tr>
+                    <tr>
+                        <td>layerFeed</td>
+                        <td>170</td>
+                        <td><Button class="btn" data-bs-target="#modelqty" data-bs-toggle="modal"><i
+                                    class="fa-solid fa-circle-plus fa-lg"></i></Button></td>
+                    </tr>
+                </table>
+            </div>
+
+            <div class="panel">
+                <table class="table  table-striped table-hover">
+                    <tr>
+                        <th>Item Desctiption</th>
+                        <th>Price</th>
+                        <th>Qty</th>
+                        <th>Discount</th>
+                        <th>Total</th>
+                        <th></th>
+                    </tr>
+                    <tr>
+                        <td>layerFeed</td>
+                        <td>170</td>
+                        <td>2</td>
+                        <td>0%</td>
+                        <td>340</td>
+                        <td><button><i class="fa-solid fa-trash"></i></button></td>
+                    </tr>
+                </table>
+                <div class="row m-2">
+                    <div class="col-4 ">
+
+                        <label for="">Subtotal <input type="text" class="form-control"></label>
+
+                    </div>
+                </div>
+                <div class="row m-2">
+                    <div class="col m-2 text-end">
+                        <button type="button"> <i class="fa-solid fa-cart-shopping"></i></i>Pay</button>
+                    </div>
+                    <div class="col-2 m-2 text-end">
+                        <button type="button" data-bs-toggle="modal" data-bs-target="#onLoan"> <i
+                                class="fa-solid fa-landmark"></i>On loan
+                        </button>
+                    </div>
+
+
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+
+
+
+
+
+
+
+    <!-- On loan -->
+    <div class="modal" id="onLoan">
+        <div class="modal-dialog modal-xl">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <div class="col">
+                        <div class="title">
+                            <h2 class="">On Loan</h2>
+                        </div>
+                    </div>
+                    <div class="col">
+                        <div class="title text-end">
+                            <h4 class="fw-bold">Required<span class="text-danger">*</span></h4>
+                        </div>
+                    </div>
+
+                </div>
+                <div class="modal-body">
+                    <div class="row m-2">
+                        <div class="col">
+                            <label for="customerName">Customer <span class="text-danger">*</span></label>
+                            <select name="" id="customerName" class="form-select">
+                                <option value="">Sampth</option>
+                                <option value="">Dasanayaka</option>
+                            </select>
+                        </div>
+
+                        <div class="col text-end">
+                            <button class="btn" id="submit">Add New Customer <i
+                                    class="fa-solid fa-person-circle-plus"></i></button>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <!-- Table -->
+                        <div class="col">
+                            <table class="table  table-striped table-hover">
+                                <tr>
+                                    <th>Item Desctiption</th>
+                                    <th>qty</th>
+                                    <th>price</th>
+                                    <th>total</th>
+                                </tr>
+                                <tr>
+                                    <td>layerFeed</td>
+                                    <td>2</td>
+                                    <td>170</td>
+                                    <td>340</td>
+                                </tr>
+                            </table>
+
+                        </div>
+                        <div class="row">
+                            <div class="col">
+                                <div class="row m-2">
+                                    <label for="" class="form-label fw-bold">Toatal</label>
+                                </div>
+                                <div class="row m-2">
+                                    <label for="" class="form-label fw-bold">Paid</label>
+                                </div>
+                                <div class="row m-2">
+                                    <label for="" class="form-label fw-bold">To be Paid</label>
+                                </div>
+                            </div>
+                            <div class="col">
+                                <div class="row m-2">
+                                    <input type="text" name="" id="total" class="form-control">
+                                    <input type="text" name="" id="paid" class="form-control">
+                                    <input type="text" name="" id="toBePaid" class="form-control">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+
+    <!-- qty modal -->
+    <div class="modal fade" id="modelqty" tabindex="-1" role="dialog" aria-labelledby="modelTitleId" aria-hidden="true">
+        <div class="modal-dialog" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Add Quantity</h5>
+
+                </div>
+                <div class="modal-body">
+                    <div class="container-fluid">
+                        <div class="row">
+                            <label for="">Qty: <input type="text" name="" id="" class="form-control w-50"></label>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-dismiss="modal"
+                        data-bs-dismiss="modal">Close</button>
+                    <button type="button" class="btn btn-primary accordion">Save</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <script src="../Static/js/main.js"></script>
+    <script src="../Static/js/cashier.js"></script>
+    <script src="../Resources/bootstrap-5.3.7-dist/js/bootstrap.bundle.min.js"></script>
+</body>
+
+</html>

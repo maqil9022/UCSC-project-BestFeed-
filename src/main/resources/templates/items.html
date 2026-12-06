@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Best Feed</title>
+    <link rel="icon" href="images/bgfd.png">
+
+    <link rel="stylesheet" href="bootstrap-5.3.7-dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="CSS/main.css">
+    <link rel="stylesheet" href="CSS/items.css">
+    <link rel="stylesheet" href="fontawesome-free-7.0.0-web/css/all.min.css">
+</head>
+
+<body>
+
+
+
+    <!-- The sidebar -->
+    <div class="sidebar">
+        <img src="images/bflogo.png" alt="" style="width: 100%;">
+        <a href="dashboard.html"><i class="fa fa-fw fa-home"></i> Dashboard</a>
+        <a href="cashier.html"><i class="fa-solid fa-cash-register"></i> Cashier</a>
+        <a href="customers.html"><i class="fa fa-fw fa-user"></i> Customers</a>
+        <a href="inventory.html"><i class="fa fa-fw fa-envelope"></i> Inventory</a>
+        <a href="/item"><i class="fa fa-fw fa-warehouse"></i> Items</a>
+        <a href="sales.html"><i class="fa fa-fw fa-clipboard-check"></i> Sales</a>
+        <a href="/supplier"><i class="fa-solid fa-boxes-packing"></i> Suppliers</a>
+        <a href="users.html"><i class="fa fa-fw fa-users"></i> Users</a>
+        <a href="privilage.html"><i class="fa-solid fa-key"></i> Privilages</a>
+        <a href="animals.html"><i class="fa-solid fa-paw"></i> Animals</a>
+        <a href="/purchase"><i class="fa-solid fa-store"></i> Purchase</a>
+
+    </div>
+
+    <div class="div row m-2">
+        <div class="col">
+            <div class="title">
+                <h2 style="color: aliceblue;"><i class="fa fa-fw fa-warehouse fa-lg"></i>Items</h2>
+            </div>
+        </div>
+        <div class="col-5 text-end">
+            <div class="dropdown text-end">
+                <a href="#" class="d-block link-body-emphasis text-decoration-none dropdown-toggle"
+                    data-bs-toggle="dropdown" aria-expanded="false">
+                    <img src="images/bgfd.png" alt="mdo" width="32" height="32" class="rounded-circle">
+                </a>
+                <ul class="dropdown-menu text-small" style="">
+                    <li><a class="dropdown-item" href="#">New project...</a></li>
+                    <li><a class="dropdown-item" href="#">Settings</a></li>
+                    <li><a class="dropdown-item" href="#">Profile</a></li>
+                    <li>
+                        <hr class="dropdown-divider">
+                    </li>
+                    <li><a class="dropdown-item" href="#">Sign out</a></li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <div class=" card border-light  rounded-5  " id="pcard">
+        <div class="row m-3 p-2">
+            <div class="col">
+                <h2>Item List</h2>
+            </div>
+            <div class="col">
+                <div class="row text-end">
+                    <input type="search" name="" id="" placeholder="search..." class="form-control">
+                </div>
+            </div>
+            <table class="table table-hover table-striped m-2 ">
+                <tr class="table-dark ">
+                    <td>No</td>
+                    <td>Name</td>
+                    <td>Category</td>
+                    <td>Re-Order point</td>
+                    <td>Re-Order Quantity</td>
+                    <td>Modify</td>
+                </tr>
+                <tbody id="tableList">
+
+                </tbody>
+            </table>
+                <button class="btn fw-bold " id="openForm" type="button"
+                    style="background-color: rgb(22, 215, 34); width: 25%; ;" data-bs-toggle="modal"
+                    data-bs-target="#modaladditem"><i class="fa-solid fa-person-circle-plus"></i>
+                    Add Item
+                </button>
+        </div>
+
+
+    </div>
+
+    <!--item add modal-->
+    <div class="modal" id="modaladditem">
+        <div class="modal-dialog modal-xl">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 class="fw-bold">Add Items</h2>
+            </div>
+            <div class="modal-body">
+                <form class="card m-2 bg-white rounded-5 p-2">
+
+                <!-- catogary -->
+                <div class="row m-2">
+                    <div class="col-3">
+                        <label for="textName" class="form-label">Catogary <span class="text-danger">*</span></label>
+                    </div>
+                    <div class="col">
+                        <select name="" id="selectItemCategory" class="form-select" onchange="items.category = this.value;">
+                            <option value="" disabled selected>Select Catogary</option>
+                            <option value="Animal Feed">Animal Feed</option>
+                            <option value="Pharmaceuticals">Pharmaceuticals</option>
+                            <option value="Equipments">Equipments</option>
+                            <option value="Disinfectants">Disinfectants</option>
+                            <option value="Others">Others</option>
+                        </select>
+                    </div>
+                </div>
+                <!-- item name -->
+                <div class="row m-2">
+                    <div class="col-3 ">
+                        <label for="textName" class="form-label">Item Name <span class="text-danger">*</span></label>
+                    </div>
+                    <div class="col">
+                        <input type="text" id="itemname" class="form-control" placeholder="Enter Item Name" onchange="items.name = this.value;">
+                    </div>
+                </div>
+
+                <!-- Re-Order point -->
+                <div class="row m-2">
+                    <div class="col-3 ">
+                        <label for="textName" class="form-label">Re-Order Point <span class="text-danger">*</span></label>
+                    </div>
+                    <div class="col">
+                        <input type="text" id="itemReorder" class="form-control" placeholder="Enter re-order point" onchange="items.reorderpoint = this.value;">
+                    </div>
+                </div>
+                <!-- Re-Order Quantity -->
+                <div class="row m-2">
+                    <div class="col-3 ">
+                        <label for="textName" class="form-label">Re-Order Quantity<span class="text-danger">*</span></label>
+                    </div>
+                    <div class="col">
+                        <input type="text" id="itemquantity" class="form-control" placeholder="Enter re-order Quanity" onchange="items.reorderquantity = this.value;">
+                    </div>
+                </div>
+
+                <!-- buttons -->
+                <row class="row m-2">
+                    <div class="col">
+                        <button class="fw-bold btn " id="cancel" data-bs-dismiss="modal">Cancel</button>
+                         <button class="btn update" id="update" onclick="updateItem()">Update</button>
+                    </div>
+                    <div class="col"> <button class="btn submit" id="submit" onclick="buttonItemSubmit()">Submit</button></div>
+                </row>
+
+            </form>
+            </div>
+        </div>
+        </div>
+    </div>
+
+
+
+
+
+    <script src="js/jquery-3.7.1.min.js"></script>
+    <script src="js/items.js"></script>
+    <script src="js/main.js"></script>
+    <script src="bootstrap-5.3.7-dist/js/bootstrap.bundle.min.js"></script>
+</body>
+
+</html>

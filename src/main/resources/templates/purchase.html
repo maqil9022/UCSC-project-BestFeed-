@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Best Feed</title>
+    <link rel="icon" href="images/bgfd.png">
+    <link rel="stylesheet" href="bootstrap-5.3.7-dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="css/main.css">
+    <link rel="stylesheet" href="css/purchase.css">
+    <link rel="stylesheet" href="fontawesome-free-7.0.0-web/css/all.min.css">
+</head>
+
+<body>
+
+
+
+    <!-- The sidebar -->
+    <div class="sidebar">
+        <img src="images/bflogo.png" alt="" style="width: 100%;">
+        <a href="/dashboard"><i class="fa fa-fw fa-home"></i> Dashboard</a>
+        <a href="/cashier"><i class="fa-solid fa-cash-register"></i> Cashier</a>
+        <a href="/customers"><i class="fa fa-fw fa-user"></i> Customers</a>
+        <a href="/inventory"><i class="fa fa-fw fa-envelope"></i> Inventory</a>
+        <a href="/item"><i class="fa fa-fw fa-warehouse"></i> Items</a>
+        <a href="/sales"><i class="fa fa-fw fa-clipboard-check"></i> Sales</a>
+        <a href="/supplier"><i class="fa-solid fa-boxes-packing"></i> Suppliers</a>
+        <a href="/users"><i class="fa fa-fw fa-users"></i> Users</a>
+        <a href="/privilage"><i class="fa-solid fa-key"></i> Privilages</a>
+        <a href="/animals"><i class="fa-solid fa-paw"></i> Animals</a>
+        <a href="/purchase"><i class="fa-solid fa-store"></i> Purchase</a>
+
+    </div>
+
+    <div class="div row m-2">
+        <div class="col">
+            <div class="title">
+                <h2 style="color: aliceblue;"><i class="fa fa-fw fa-store fa-lg"></i>Purchases</h2>
+            </div>
+        </div>
+        <div class="col-5 text-end">
+            <div class="dropdown text-end">
+                <a href="#" class="d-block link-body-emphasis text-decoration-none dropdown-toggle"
+                    data-bs-toggle="dropdown" aria-expanded="false">
+                    <img src="images/bgfd.png" alt="mdo" width="32" height="32" class="rounded-circle">
+                </a>
+                <ul class="dropdown-menu text-small" style="">
+                    <li><a class="dropdown-item" href="#">New project...</a></li>
+                    <li><a class="dropdown-item" href="#">Settings</a></li>
+                    <li><a class="dropdown-item" href="#">Profile</a></li>
+                    <li>
+                        <hr class="dropdown-divider">
+                    </li>
+                    <li><a class="dropdown-item" href="#">Sign out</a></li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <div class=" card border-light  rounded-5 " id="pcard">
+
+        <div class="row m-2">
+
+
+            <div class="col ">
+                <div>
+                    <div class="card-body">
+                        <!-- searchbar -->
+                        <div class="row m-2">
+
+                            <div class="col-6">
+                                <div class="title">
+                                    <h2>Purchase Orders</h2>
+                                </div>
+                            </div>
+
+
+                            <div class="col-6 text-end">
+                                <input type="search" placeholder="search..." id="purchaseSearch" class="form-control">
+                            </div>
+                        </div>
+                        <!-- Purchase Order Table -->
+
+                        <div class="row m-2">
+                            <div class="porder-table-scroll">
+                                <table class="table table-striped table-hover">
+                                    <tr class="table-dark">
+                                        <th>no</th>
+                                        <th>Order no</th>
+                                        <th>Supplier</th>
+                                        <th>Status</th>
+                                        <th>created date</th>
+                                        <th>Expected Date</th>
+                                        <th>Modify</th>
+                                    </tr>
+                                    <tbody id="purchaseOrderTable">
+
+                                    </tbody>
+                                </table>
+                            </div>
+
+                            <button class="btn fw-bold " id="openForm" type="button"
+                                style="background-color: rgb(22, 215, 34); width: 25%; ;" data-bs-toggle="modal"
+                                data-bs-target="#modalOrderForm" onclick="refreshpurchaseorderForm()"><i
+                                    class="fa-solid fa-person-circle-plus"></i>
+                                Order Items
+                            </button>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+
+
+
+        <!-- Receive Note -->
+        <div class="row m-2">
+
+
+            <div class="col ">
+                <div>
+                    <div class="card-body">
+                        <!-- searchbar -->
+                        <div class="row m-2">
+
+                            <div class="col-6">
+                                <div class="title">
+                                    <h2>Goods Receive Note</h2>
+                                </div>
+                            </div>
+
+
+                            <div class="col-6 text-end">
+                                <input type="search" placeholder="search..." class="form-control">
+                            </div>
+                        </div>
+                        <!-- Table -->
+                        <div class="row m-2">
+                            <table class="table table-striped table-hover">
+                                <tr class="table-dark">
+                                    <th>no</th>
+                                    <th>GRN no</th>
+                                    <th>Purchase Order id</th>
+                                    <th>Supplier</th>
+                                    <th>Payment Type</th>
+                                    <th>Items Subtotal</th>
+                                    <th>Extra Costs Total</th>
+                                    <th>Grand Total</th>
+                                    <th>Modify</th>
+                                </tr>
+                                <tbody id="receiveNoteTable">
+
+                                </tbody>
+                            </table>
+
+
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+
+
+
+    <!-- purchasing order form -->
+    <div class="modal" id="modalOrderForm">
+
+        <div class="modal-dialog modal-xl">
+
+
+            <div class="modal-content">
+                <div class="modal-header">
+                    <div class="col">
+                        <div class="title">
+                            <h2 class="fw-bold">Order Items</h2>
+                        </div>
+                    </div>
+                    <div class="col">
+                        <div class="title text-end">
+                            <h4 class="fw-bold">Required<span class="text-danger">*</span></h4>
+                        </div>
+                    </div>
+
+
+                </div>
+                <div class="modal-body">
+                    <div class="row m-2">
+
+                        <div class="col m-2"><label for="textRole" class="form-label fw-bold">Supplier<span
+                                    class="text-danger">*</span></label>
+                        </div>
+                        <div class="col m-2">
+                            <select name="" id="selectSupplier" class="form-select"
+                                onchange="purchaseorder.selectedsuppliername = this.value;">
+                                <option value="" disabled selected>Please select Suppliers!</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="row m-2">
+                        <h2 class="fw-bold">Items</h2>
+                        <div class="d-flex justify-content-between align-items-center mt-4 mb-2">
+                            <div>
+                                <span class="fw-bold small text-muted">Order ITEMS</span>
+                            </div>
+                            <button type="button"
+                                class="btn btn-link text-success text-decoration-none fw-bold small p-0"
+                                id="addItemBtn">
+                                + Add Item
+                            </button>
+                        </div>
+
+                        <div id="itemsContainer"></div>
+
+
+
+                    </div>
+                    <div class="row m-2">
+                        <div class="col m-2"><label for="textSelect" class="form-label fw-bold">Required Date<span
+                                    class="text-danger">*</span></label></div>
+                        <div class="col m-2">
+                            <input id="Requireddate" type="date" class="form-control"
+                                onchange="purchaseorder.expected_date = this.value;">
+                        </div>
+                    </div>
+                    <div class="row m-2">
+                        <div class="row m-2">
+                            <div class="col-4 ">
+                                <button class="fw-bold btn " id="cancel" data-bs-dismiss="modal">Cancel</button>
+                            </div>
+                            <div class="col-8 text-end">
+                                <button class="fw-bold btn " id="poUpdate" onclick="updatepurchaseOrder()"
+                                    type="button">Update</button>
+                                <button class="fw-bold btn " id="poSubmit" onclick="btnPosubmit()"
+                                    type="button">Submit</button>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+
+
+        </div>
+    </div>
+
+
+
+
+    <!-- GRN form -->
+    <div class="modal" id="GRNform">
+
+        <div class="modal-dialog modal-xl">
+
+
+            <div class="modal-content">
+                <div class="modal-header">
+                    <div class="col">
+                        <div class="title">
+                            <h2 class="fw-bold">Goods Receive Note</h2>
+                        </div>
+                    </div>
+                    <div class="col">
+                        <div class="title text-end">
+                            <h4 class="fw-bold">Required<span class="text-danger">*</span></h4>
+                        </div>
+                    </div>
+
+
+                </div>
+                <div class="modal-body">
+                    <div class="row m-2">
+
+                        <div class="col m-2"><label for="textRole" class="form-label fw-bold">Supplier<span
+                                    class="text-danger">*</span></label>
+                        </div>
+                        <div class="col m-2">
+                            <input type="text" id="selectSupplierGRN" class="form-control" disabled>
+                        </div>
+                    </div>
+                    <div class="row m-2">
+                        <h2 class="fw-bold">Items</h2>
+                        <div class="d-flex justify-content-between align-items-center mt-4 mb-2">
+                            <div>
+                                <span class="fw-bold small text-muted">Purchased ITEMS</span>
+                            </div>
+                            <button type="button"
+                                class="btn btn-link text-success text-decoration-none fw-bold small p-0" id="addgrnBtn">
+                                + Add Item
+                            </button>
+                        </div>
+
+                        <div id="grnContainer"></div>
+
+                        <div>
+                            <div class="row m-2">
+                                <div class="col-4">
+                                    Extra Costs
+                                </div>
+
+                                <div class="col-8 text-end">
+                                    <button id="addExtraCost" type="button">Add Extra Cost</button>
+                                </div>
+                                <div id="extraCostContainer"></div>
+                            </div>
+
+                        </div>
+                        <div class="row m-2">
+                            <input type="hidden" id="paymentInput" name="paymentType" value="cash">
+                            <div class="col-6">
+                                <button type="button" id="paidBtn" class="payment-toggle-btn active">
+                                    Paid Cash Now
+                                </button>
+                            </div>
+                            <div class="col-6">
+                                <button type="button" id="creditBtn" class="payment-toggle-btn">
+                                    On Credit (supplier)
+                                </button>
+                            </div>
+                            <div class="row m-2">
+                                <input type="text" id="inputNote" placeholder="Note..">
+                            </div>
+                        </div>
+
+                        <div class="grn-totals-box">
+                            <div class="d-flex justify-content-between">
+                                <span>Items subtotal</span>
+                                <span>Rs. <span id="grnItemsSubtotalDisplay">0.00</span></span>
+                            </div>
+                            <div class="d-flex justify-content-between fw-bold">
+                                <span>Total</span>
+                                <span>Rs. <span id="grnGrandTotalDisplay">0.00</span></span>
+                            </div>
+                        </div>
+
+                    </div>
+                    <div class="row m-2">
+                        <div class="row m-2">
+                            <div class="col-4 ">
+                                <button class="fw-bold btn " id="cancel" data-bs-dismiss="modal">Cancel</button>
+                            </div>
+                            <div class="col-8 text-end">
+                                <button class="fw-bold btn update" id="update" onclick=""
+                                    style="display:none">Update</button>
+                                <button class="fw-bold btn grn-save-btn" id="submit" onclick="btnGRNubmit()">Save &
+                                    Generate GRN</button>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+
+
+
+        </div>
+    </div>
+
+
+    <script src="bootstrap-5.3.7-dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/jquery-3.7.1.min.js"></script>
+    <script src="js/main.js"></script>
+    <script src="js/purchase.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Best Feed</title>
+    <link rel="icon" href="../Resources/images/bgfd.png">
+    <link rel="stylesheet" href="../Resources/bootstrap-5.3.7-dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="../Static/CSS/main.css">
+    <link rel="stylesheet" href="../Static/CSS/animal.css">
+    <link rel="stylesheet" href="../Resources/fontawesome-free-7.0.0-web/css/all.min.css">
+</head>
+
+<body>
+
+
+
+
+    <!-- The sidebar -->
+    <div class="sidebar">
+        <img src="../Resources/images/bflogo.png" alt="" style="width: 100%;">
+        <a href="dashboard.html"><i class="fas fa-home"></i> Dashboard</a>
+        <a href="cashier.html"><i class="fa-solid fa-cash-register"></i> Cashier</a>
+        <a href="customers.html"><i class="fa fa-fw fa-user"></i> Customers</a>
+        <a href="inventory.html"><i class="fa fa-fw fa-envelope"></i> Inventory</a>
+        <a href="/item"><i class="fa fa-fw fa-warehouse"></i> Items</a>
+        <a href="sales.html"><i class="fa-solid fa-clipboard-check"></i> Sales</a>
+        <a href="/supplier"><i class="fa-solid fa-boxes-packing"></i> Suppliers</a>
+        <a href="users.html"><i class="fa fa-fw fa-users"></i> Users</a>
+        <a href="privilage.html"><i class="fa-solid fa-key"></i> Privilages</a>
+        <a href="animals.html"><i class="fa-solid fa-paw"></i> Animals</a>
+        <a href="/purchase"><i class="fa-solid fa-store"></i> purchase</a>
+
+    </div>
+
+    <div class="div row m-2">
+        <div class="col">
+            <div class="title">
+                <h2 style="color: aliceblue;"><i class="fa fa-fw fa-envelope fa-lg"></i>Animals</h2>
+            </div>
+        </div>
+        <div class="col-5 text-end">
+            <!-- <h2 style="color: rgb(14, 98, 171);" class="form-control fw-bold "><i
+                    class="fa-solid fa-circle-user fa-2xl"></i>Admin<i class="fa-solid fa-angles-down fa-lg"></i></h2> -->
+            <div class="dropdown">
+                <button onclick="myFunction()" class="dropbtn">
+                    <h2 class="m-2">
+                        <i class="fa-solid fa-circle-user "></i> Admin
+
+                        <i class="fa-solid fa-angles-down "></i>
+                    </h2>
+                </button>
+                <div id="myDropdown" class="dropdown-content">
+                    <a href="#">Link 1</a>
+                    <a href="#">Link 2</a>
+                    <a href="#">Log out <i class="fa-solid fa-right-from-bracket"></i></a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class=" card border-light  rounded-5 " id="pcard">
+
+        <div class="row m-3 p-2">
+            <div class="col">
+                <h2>Animals</h2>
+            </div>
+            <div class="col">
+                <div class="row text-end">
+                    <input type="search" name="" id="" placeholder="search..." class="form-control">
+                </div>
+            </div>
+            <table class="table table-hover table-striped m-2 ">
+                <tr class="table-dark ">
+                    <td>No</td>
+                    <td>Acode</td>
+                    <td>Category</td>
+                    <td>Name</td>
+                    <td>Modify</td>
+                </tr>
+                <tbody id="tableList">
+
+                </tbody>
+            </table>
+            <div>
+                <button class="btn fw-bold " id="openForm" type="button"
+                    style="background-color: rgb(22, 215, 34); width: 25%; ;" data-bs-toggle="modal"
+                    data-bs-target="#animalModalFrom"><i class="fa-solid fa-paw"></i>
+                    Add New Animal
+                </button>
+            </div>
+        </div>
+
+
+        <!-- Animals adding form -->
+        <div class="modal" id="animalModalFrom">
+            <div class="modal-dialog modal-xl">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h2>Adding Animals</h2>
+                    </div>
+                    <div class="modal-body">
+                        <!-- Catogery -->
+                        <div class="row m-2">
+                            <div class="col-4 m-2">
+                                <label for="" class="form-label fw-bold">Category</label>
+                            </div>
+                            <div class="col m-2">
+                                <select name="" id="" class="form-select">
+
+                                </select>
+
+                            </div>
+                        </div>
+                        <!-- Animal Name -->
+                        <div class="row m-2">
+                            <div class="col-4 m-2">
+                                <label for="" class="form-label fw-bold">Animal Name</label>
+
+                            </div>
+                            <div class="col m-2">
+                                <input type="text" name="" id="" class="form-control">
+                            </div>
+                        </div>
+                        <!-- Foods -->
+                        <div class="row m-2">
+                            <div class="col-4 m-2">
+
+                                <label for="" class="form-label fw-bold">Select Food</label>
+                            </div>
+                            <div class="col m-2" id="foodContainer">
+                                <select name="" id="foodSelectElement" class="form-select"></select>
+                            </div>
+                            <div class="col-1 m-2" id="buttonContainer1">
+                                <Button class="btn" id="createFoodSelectBtn"><i
+                                        class="fa-solid fa-circle-plus fa-lg"></i></Button>
+                            </div>
+                        </div>
+                        <!-- Equipments -->
+                        <div class="row m-2">
+                            <div class="col-4 m-2">
+
+                                <label for="" class="form-label fw-bold">Select Equipment</label>
+                            </div>
+                            <div class="col m-2" id="equipmentContainer">
+                                <select name="Equipments" id="equipmentSelectElement" class="form-select"></select>
+                            </div>
+                            <div class="col-1 m-2" id="buttonContainer2">
+                                <Button class="btn" id="createEquipmentSelectBtn" ><i
+                                        class="fa-solid fa-circle-plus fa-lg"></i></Button>
+                            </div>
+                        </div>
+                        <!-- Medicines -->
+                        <div class="row m-2">
+                            <div class="col-4 m-2">
+
+                                <label for="" class="form-label fw-bold">Select Medicines</label>
+                            </div>
+                            <div class="col m-2" id="medicineContainer">
+                                <select name="" id="MedicineSelectElement" class="form-select"></select>
+                            </div>
+                            <div class="col-1 m-2" id="buttonContainer3">
+                                <Button class="btn" id="createMediSelectBtn"><i
+                                        class="fa-solid fa-circle-plus fa-lg"></i></Button>
+                                        
+                            </div>
+                        </div>
+                        <!-- Buttons -->
+                        <div class="row m-2">
+                            <div class="col-4 "><button class="fw-bold btn " id="cancel"
+                                    data-bs-dismiss="modal">Cancel</button></div>
+                            <div class="col-8 text-end"><button class="fw-bold btn " id="update">Update</button>
+                                <button class="fw-bold btn " id="submit">Submit</button>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <script src="../Static/js/main.js"></script>
+    <script src="../Static/js/animals.js"></script>
+    <script src="../resources/bootstrap-5.3.7-dist/js/bootstrap.bundle.min.js"></script>
+</body>
+
+</html>

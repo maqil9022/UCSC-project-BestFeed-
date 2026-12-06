@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Best Feed</title>
+    <link rel="icon" href="../Resources/images/bgfd.png">
+    <link rel="stylesheet" href="../Resources/bootstrap-5.3.7-dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="../Static/CSS/main.css">
+    <link rel="stylesheet" href="../Static/CSS/users.css">
+    <link rel="stylesheet" href="../Resources/fontawesome-free-7.0.0-web/css/all.min.css">
+</head>
+
+<body>
+
+    <!-- The sidebar -->
+    <div class="sidebar">
+        <img src="../Resources/images/bflogo.png" alt="" style="width: 100%;">
+        <a href="dashboard.html"><i class="fa fa-fw fa-home"></i> Dashboard</a>
+        <a href="cashier.html"><i class="fa-solid fa-cash-register"></i> Cashier</a>
+        <a href="customers.html"><i class="fa fa-fw fa-user"></i> Customers</a>
+        <a href="inventory.html"><i class="fa fa-fw fa-envelope"></i> Inventory</a>
+        <a href="/item"><i class="fa fa-fw fa-warehouse"></i> Items</a>
+        <a href="sales.html"><i class="fa fa-fw fa-clipboard-check"></i> Sales</a>
+        <a href="/supplier"><i class="fa-solid fa-boxes-packing"></i> Suppliers</a>
+        <a href="users.html"><i class="fa-solid fa-users"></i> Users</a>
+        <a href="privilage.html"><i class="fa-solid fa-key"></i> Privilages</a>
+        <a href="animals.html"><i class="fa-solid fa-paw"></i> Animals</a>
+        <a href="/purchase"><i class="fa-solid fa-store"></i> Purchase</a>
+
+    </div>
+    <div class="div row m-2">
+        <div class="col">
+            <div class="title">
+                <h2 style="color: aliceblue;"><i class="fa-solid fa-users fa-lg"></i>Users</h2>
+            </div>
+        </div>
+        <div class="col-5 text-end">
+            <!-- <h2 style="color: rgb(14, 98, 171);" class="form-control fw-bold "><i
+                    class="fa-solid fa-circle-user fa-2xl"></i>Admin<i class="fa-solid fa-angles-down fa-lg"></i></h2> -->
+            <div class="dropdown">
+                <button class="dropbtn" onclick="myFunction()">
+                    <h2 class="m-2">
+                        <i class="fa-solid fa-circle-user "></i> Admin
+
+                        <i class="fa-solid fa-angles-down "></i>
+                    </h2>
+                </button>
+                <div id="myDropdown" class="dropdown-content">
+                    <a href="#">Link 1</a>
+                    <a href="#">Link 2</a>
+                    <a href="#">Log out <i class="fa-solid fa-right-from-bracket"></i></a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class=" card border-light  rounded-5 " id="pcard">
+
+
+
+
+
+
+        <!-- Employees -->
+        <div class="row m-2">
+            <div class="col ">
+                <div>
+                    <div class="card-body">
+                        <!-- searchbar -->
+                        <div class="row m-2">
+
+                            <div class="col-6">
+                                <div class="title">
+                                    <h2>Employees</h2>
+                                </div>
+                            </div>
+
+
+                            <div class="col-6 text-end">
+                                <input type="search" placeholder="search..." class="form-control">
+                            </div>
+                        </div>
+                        <!-- Table -->
+                        <div class="row m-2">
+                            <table class="table table-striped table-hover">
+                                <tr class="table-dark">
+                                    <th>No</th>
+                                    <th>Name</th>
+                                    <th>NIC</th>
+                                    <th>Mobile</th>
+                                    <th>Email</th>
+                                    <th>Modify</th>
+                                </tr>
+                                <tbody id="employeeBody">
+
+                                </tbody>
+                            </table>
+                            <button class="btn fw-bold " id="openForm" type="button"
+                                style="background-color: rgb(22, 215, 34); width: 25%; ;" data-bs-toggle="modal"
+                                data-bs-target="#employeeForm"><i class="fa-solid fa-person-circle-plus"></i>
+                                Add employee
+                            </button>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+
+
+
+        <!-- users -->
+
+        <div class="col m-2">
+            <div>
+                <div class="card-body">
+                    <!-- searchbar -->
+                    <div class="row m-2">
+                        <div class="col-6">
+                            <div class="title">
+                                <h2>Users</h2>
+                            </div>
+                        </div>
+                        <div class="col-6 text-end">
+                            <input type="search" placeholder="search..." class="form-control">
+                        </div>
+                    </div>
+                    <!-- Table -->
+                    <div class="row m-2">
+                        <table class="table table-striped table-hover">
+                            <tr class="table-dark">
+                                <th>No</th>
+                                <th>User name</th>
+                                <th>Role</th>
+                                <th>Status</th>
+                                <th>Modify</th>
+                            </tr>
+                            <tbody id="userTableBody">
+
+                            </tbody>
+
+                        </table>
+                        <button class="btn fw-bold " id="openForm" type="button"
+                            style="background-color: rgb(22, 215, 34); width: 25%; ;" data-bs-toggle="modal"
+                            data-bs-target="#modalUserForm"><i class="fa-solid fa-person-circle-plus"></i>
+                            Add-
+                            new
+                            User</button>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+
+
+    <!-- user  form -->
+
+
+    <div class="modal" id="modalUserForm">
+
+        <div class="modal-xl modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <div class="col">
+                        <div class="title">
+                            <h2 class="">User Management Form</h2>
+                        </div>
+                    </div>
+                    <div class="col">
+                        <div class=" text-end">
+                            <h4 class="fw-bold">Required<span class="text-danger">*</span></h4>
+                        </div>
+                    </div>
+
+
+                </div>
+                <div class="modal-body">
+
+                    <div class="row m-2">
+
+                        <!-- Profile -->
+                        <div class="col m-2"><label for="textRole" class="form-label fw-bold">Profile<span
+                                    class="text-danger">*</span></label>
+                        </div>
+                        <div class="col-8 m-2">
+                            <select name="" id="textEmployee" class="form-select">
+                                <option disabled selected>Please select profile..!</option>
+                                <option>Mahith</option>
+                                <option>Amantha</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- username -->
+                    <div class="row m-2">
+                        <div class="col m-2"><label for="textRole" class="form-label fw-bold">Username<span
+                                    class="text-danger">*</span></label>
+                        </div>
+                        <div class="col-8 m-2">
+                            <input type="text" class="form-control" placeholder="Enter username" id="uusername"
+                                onkeyup="validateInputs(this,'^[A-Za-z][A-Za-z0-9._]{2,19}$','user','username')">
+                        </div>
+                    </div>
+                    <!-- password -->
+                    <div class="row m-2">
+                        <div class="col m-2"><label for="textSelect" class="form-label fw-bold">Password<span
+                                    class="text-danger">*</span></label></div>
+                        <div class="col-8 m-2">
+                            <input type="text" class="form-control" placeholder="Enter password" id="upassword"
+                                onkeyup="validateInputs(this,'^(?=.*[a-z])(?=.*[A-Z])(?=.*\\d)(?=.*[@$!%*?&])[A-Za-z\\d@$!%*?&]{8,20}$','user','password')">
+                        </div>
+                    </div>
+
+                    <!-- re-typepassword -->
+                    <div class="row m-2">
+                        <div class="col m-2">
+                            <label for="textInsert" class="form-label fw-bold">Re-Type password<span
+                                    class="text-danger">*</span></label>
+                        </div>
+                        <div class="col-8 m-2">
+                            <input type="text" class="form-control" placeholder="Re-Enter password" id="urepassword">
+                        </div>
+                    </div>
+
+                    <!-- Role -->
+                    <div class="row m-2">
+
+
+                        <div class="col m-2"><label for="textRole" class="form-label fw-bold">Role<span
+                                    class="text-danger">*</span></label>
+                        </div>
+                        <div class="col-8 m-2">
+                            <select name="" id="textEmployee" class="form-select">
+                                <option value="" disabled selected>Please select Role!</option>
+                                <option value="Manager">Manager</option>
+                                <option value="worker">Cashier</option>
+                            </select>
+                        </div>
+                    </div>
+                    <!-- email -->
+                    <!-- <div class="row m-2">
+                        <div class="col m-2"><label for="textUpdate" class="form-label fw-bold">Email<span
+                                    class="text-danger">*</span></label></div>
+                        <div class="col-8 m-2">
+                            <input type="text" class="form-control" placeholder="Enter email" id="uemail"
+                            onkeyup="validateInputs(this,'^^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$','user','email')">
+                        </div>
+                    </div> -->
+                    <!-- user status -->
+                    <div class="row m-2">
+                        <div class="col m-2">
+                            <label for="checkBranch" class="form-label fw-bold">Status<span
+                                    class="text-danger">*</span></label><br>
+                        </div>
+                        <div class="col-8 m-2">
+                            <input type="radio" name="branch" id="">Active
+                            <input type="radio" name="branch" id="">Inactive
+
+                        </div>
+                    </div>
+                    <!-- permissions -->
+                    <div class="row m-2">
+
+                        <div class="col m-2">
+                            <h3>Permisions:<span class="text-danger">*</span></h3>
+                        </div>
+                        <div class="col-8 m-2">
+                            <div name="" id="" class="form-control">
+                                <input type="checkbox" name="" id="">Manage Users
+                                <input type="checkbox" name="" id="">Manage Inventory<br>
+                                <input type="checkbox" name="" id="">Access Reports
+                                <input type="checkbox" name="" id="">Financial Access<br>
+                                <input type="checkbox" name="" id="">Manage Customers
+                                <input type="checkbox" name="" id="">Manage Suppleirs
+                            </div>
+                        </div>
+
+
+                    </div>
+                    <!-- User status -->
+                    <div class="row m-2">
+                        <div class="row m-2">
+                            <div class="col-4 ">
+                                <button class="fw-bold btn" id="cancel" data-bs-dismiss="modal">Cancel</button>
+                                <button class="fw-bold btn" id="delete">Delete</button>
+                            </div>
+                            <div class="col-8 text-end"><button class="fw-bold btn " id="update">Update</button>
+                                <button class="fw-bold btn " id="submit">Submit</button>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+
+
+
+        </div>
+    </div>
+
+
+    <!-- Employee Form -->
+    <div class="modal" id="employeeForm">
+        <div class="modal-dialog modal-xl">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <div class="col">
+                        <div class="title">
+                            <h2 class="">Employee Management From</h2>
+                        </div>
+                    </div>
+                    <div class="col">
+                        <div class="title text-end">
+                            <h4 class="fw-bold">Required<span class="text-danger">*</span></h4>
+                        </div>
+                    </div>
+
+                </div>
+                <div class="modal-body">
+                    <div class="row m-2">
+
+
+                        <!--fullname -->
+                        <div class="col m-2"><label for="textRole" class="form-label fw-bold">Full Name<span
+                                    class="text-danger">*</span></label>
+                        </div>
+                        <div class="col-8 m-2">
+                            <input type="text" name="" id="textFullName" class="form-control" placeholder="Enter Fullname">
+                        </div>
+                    </div>
+                    <div class="row m-2">
+
+
+                        <!-- calling name -->
+                        <div class="col m-2"><label for="textRole" class="form-label fw-bold">Calling Name<span
+                                    class="text-danger">*</span></label>
+                        </div>
+                        <div class="col-8 m-2">
+                            <select name="" id="container" class="form-select"></select>
+                        </div>
+                    </div>
+                    <!-- NIC -->
+                    <div class="row m-2">
+                        <div class="col m-2"><label for="textRole" class="form-label fw-bold">NIC<span
+                                    class="text-danger">*</span></label>
+                        </div>
+                        <div class="col-8 m-2">
+                            <input type="text" class="form-control" placeholder="Enter NIC"
+                                onkeyup="validateInputs(this,'^[0-9]{12}|[0-9]{9}[VvXx]$','employee','nic')">
+                        </div>
+                    </div>
+                    <!-- Address -->
+                    <div class="row m-2">
+                        <div class="col m-2"><label for="textSelect" class="form-label fw-bold">Address<span
+                                    class="text-danger">*</span></label></div>
+                        <div class="col-8 m-2">
+                            <input type="text" class="form-control" placeholder="Enter Address">
+                        </div>
+                    </div>
+                    <!-- phoneNumber -->
+                    <div class="row m-2">
+                        <div class="col m-2">
+                            <label for="textInsert" class="form-label fw-bold">Mobile Phone no:<span
+                                    class="text-danger">*</span></label>
+                        </div>
+                        <div class="col-8 m-2">
+                            <input type="text" class="form-control" placeholder="07# #######"
+                                onkeyup="validateInputs(this,'^[0][7][01245678][0-9]{7}$','employee','mobile')">
+                        </div>
+                    </div>
+                    <!-- Email -->
+                    <div class="row m-2">
+                        <div class="col m-2"><label for="textUpdate" class="form-label fw-bold">Email<span
+                                    class="text-danger">*</span></label></div>
+                        <div class="col-8 m-2">
+                            <input type="text" class="form-control" placeholder="Enter email"
+                                onkeyup="validateInputs(this,'^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,5}$','employee','email')">
+                        </div>
+                    </div>
+                    <!-- branch -->
+                    <div class="row m-2">
+                        <div class="col m-2">
+                            <label for="checkBranch" class="form-label fw-bold">Branch<span
+                                    class="text-danger">*</span></label><br>
+                            <input type="checkbox" name="" id="">Kegalle
+                            <input type="checkbox" name="" id="">Kurunegala
+                            <input type="checkbox" name="" id="">Rabukkana
+                        </div>
+
+                        <!-- <div class="col-8 m-2"> -->
+
+                        <!-- </div> -->
+                    </div>
+                    <!-- Gender -->
+                    <div class="row m-2">
+                        <div class="col m-2">
+                            <label for="checkBranch" class="form-label fw-bold">Gender<span
+                                    class="text-danger">*</span></label><br>
+                            <input type="radio" name="Gender" id=""><i class="fa-solid fa-person "></i>Male
+                            <input type="radio" name="Gender" id=""><i class="fa-solid fa-person-dress"></i>Female
+
+                        </div>
+                    </div>
+                    <!-- note -->
+                    <div class="row m-2">
+                        <div class="col m-2">
+                            <label for="textModify" class="form-label fw-bold">Notes<span
+                                    class="text-danger">*</span></label>
+                        </div>
+                        <div class="col-8 m-2">
+                            <textarea name="" id="" class="form-control"></textarea>
+                        </div>
+
+
+                    </div>
+                    <div class="row m-2">
+
+                        <div class="col m-2">
+                            <label for="checkBranch" class="form-label fw-bold">User status<span
+                                    class="text-danger">*</span></label><br>
+
+
+                        </div>
+                        <div class="col " style="justify-items: left;">
+                            <input type="checkbox" name="" id="">User account is active
+                        </div>
+
+                    </div>
+                    <!-- User status -->
+                    <div class="row m-2">
+                        <div class="row m-2">
+                            <div class="col-4 "><button class="fw-bold btn" id="cancel"
+                                    data-bs-dismiss="modal">Cancel</button></div>
+                            <div class="col-8 text-end"><button class="fw-bold btn " id="update">Update</button>
+                                <button class="fw-bold btn " id="submit">Submit</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+
+
+
+
+
+
+
+
+    <script src="../Static/js/main.js"></script>
+    <script src="../Static/js/users.js"></script>
+    <script src="../Resources/bootstrap-5.3.7-dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+
+</html>

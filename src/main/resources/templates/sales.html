@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Best Feed</title>
+    <link rel="icon" href="../Resources/images/bgfd.png">
+    <link rel="stylesheet" href="../Resources/bootstrap-5.3.7-dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="../Static/CSS/main.css">
+    <link rel="stylesheet" href="../Static/CSS/sales.css">
+    <link rel="stylesheet" href="../Resources/fontawesome-free-7.0.0-web/css/all.min.css">
+</head>
+
+<body>
+
+
+
+    <!-- The sidebar -->
+    <div class="sidebar">
+        <img src="../Resources/images/bflogo.png" alt="" style="width: 100%;">
+        <a href="dashboard.html"><i class="fa fa-fw fa-home"></i> Dashboard</a>
+        <a href="cashier.html"><i class="fa-solid fa-cash-register"></i> Cashier</a>
+        <a href="customers.html"><i class="fa fa-fw fa-user"></i> Customers</a>
+        <a href="inventory.html"><i class="fa fa-fw fa-envelope"></i> Inventory</a>
+        <a href="/item"><i class="fa fa-fw fa-warehouse"></i> Items</a>
+        <a href="sales.html"><i class="fa fa-fw fa-clipboard-check"></i> Sales</a>
+        <a href="/supplier"><i class="fa-solid fa-boxes-packing"></i> Suppliers</a>
+        <a href="users.html"><i class="fa fa-fw fa-users"></i> Users</a>
+        <a href="privilage.html"><i class="fa-solid fa-key"></i> Privilages</a>
+        <a href="animals.html"><i class="fa-solid fa-paw"></i> Animals</a>
+        <a href="/purchase"><i class="fa-solid fa-store"></i> Purchase</a>
+
+    </div>
+
+    <div class="div row m-2">
+        <div class="col">
+            <div class="title">
+                <h2 style="color: aliceblue;"><i class="fa fa-fw fa-clipboard-check fa-lg"></i>Sales</h2>
+            </div>
+        </div>
+        <div class="col-5 text-end">
+            <!-- <h2 style="color: rgb(14, 98, 171);" class="form-control fw-bold "><i
+                    class="fa-solid fa-circle-user fa-2xl"></i>Admin<i class="fa-solid fa-angles-down fa-lg"></i></h2> -->
+            <div class="dropdown">
+                <button onclick="myFunction()" class="dropbtn">
+                    <h2 class="m-2">
+                        <i class="fa-solid fa-circle-user "></i> Admin
+                        
+                        <i class="fa-solid fa-angles-down "></i>
+                    </h2>
+                </button>
+                <div id="myDropdown" class="dropdown-content">
+                    <a href="#">Link 1</a>
+                    <a href="#">Link 2</a>
+                    <a href="#">Log out <i class="fa-solid fa-right-from-bracket"></i></a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class=" card border-light  rounded-5 " id="pcard">
+
+        <!-- Sales Table -->
+         
+        <div class="row m-3 p-2">
+            <div class="col">
+                <h2>Sales</h2>
+            </div>
+            <div class="col">
+                <div class="row text-end">
+                    <input type="search" name="" id="" placeholder="search..." class="form-control">
+                </div>
+            </div>
+            <table class="table table-hover table-striped m-2 ">
+                <tr class="table-dark ">
+                    <td>No</td>
+                    <td>Invoice Number</td>
+                    <td>Customer</td>
+                    <td>Item</td>
+                    <td>Quantity</td>
+                    <td>Price</td>
+                    <td>Total</td>
+                    <td>Modify</td>
+                </tr>
+                <tbody id="tableList">
+
+                </tbody>
+            </table>
+            <div>
+        </div>
+
+    </div>
+
+    <script src="../Static/js/main.js"></script>
+    <script src="../Static/js/sales.js"></script>
+    <script src="../resources/bootstrap-5.3.7-dist/js/bootstrap.bundle.min.js"></script>
+</body>
+
+</html>
