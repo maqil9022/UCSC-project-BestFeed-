@@ -203,3 +203,17 @@ input:checked + .slider:before {
 
 /* Show the dropdown menu (use JS to add this class to the .dropdown-content container when the user clicks on the dropdown button) */
 .show {display:block;}
+
+/* meken table eke height ekai scrollable karala denwa  */
+.common-table-scroll {
+  max-height: 290px;
+  /* ~1 header row + 5 data rows; adjust if needed */
+  overflow-y: auto;
+  margin: 0.5rem;
+}
+
+.common-table-scroll thead th {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+}

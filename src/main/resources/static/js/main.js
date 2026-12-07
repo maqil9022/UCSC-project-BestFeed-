@@ -259,3 +259,37 @@ const fillDataIntoSelect = (element, message, dataList, property) => {
     element.appendChild(option);
   });
 }
+
+
+//meka common funtion ekk table search karanna
+const setupTableSearch = (searchSelector, getDataList, displayProperty, renderCallback) => {
+  const searchInput = document.querySelector(searchSelector);
+  if (!searchInput) return;
+
+  searchInput.addEventListener("input", () => {
+    const query = searchInput.value.trim().toLowerCase();
+    const dataList = getDataList() || [];
+
+    if (!query) {
+      renderCallback(dataList);
+      return;
+    }
+
+    const filtered = dataList.filter((dataOb) =>
+      displayProperty.some((col) => {
+        try {
+          const rawValue =
+            col.dataType === "function"
+              ? col.property(dataOb)
+              : dataOb[col.property];
+
+          return String(rawValue ?? "").toLowerCase().includes(query);
+        } catch {
+          return false;
+        }
+      })
+    );
+
+    renderCallback(filtered);
+  });
+};

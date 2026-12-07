@@ -138,28 +138,28 @@ const renderPurchaseTable = (dataList) => {
     );
 };
 
+
+let receiveNote = [];
+
+let displayPropertyReceiveNote = [
+    { dataType: "string", property: "grn_number" },
+    { dataType: "function", property: (dataOb) => dataOb.supplier_id.companyname },
+    { dataType: "function", property: (dataOb) => dataOb.purchase_order_id.po_number },
+    { dataType: "string", property: "payment_type" },
+    { dataType: "string", property: "items_subtotal" },
+    { dataType: "string", property: "extra_costs_total" },
+    { dataType: "string", property: "grand_total" }
+];
+
+
+
 //meken table eka refresh karanawa
 const refreshTable = () => {
     purchaseorders = getAjaxGetRequest("/purchase_orders/alldata");
     renderPurchaseTable(purchaseorders);
 
-
-
-
     // receive note table
     receiveNote = getAjaxGetRequest("/grns/alldata");
-
-
-    let displayPropertyReceiveNote = [
-        { dataType: "string", property: "grn_number" },
-        { dataType: "function", property: (dataOb) => dataOb.supplier_id.companyname },
-        { dataType: "function", property: (dataOb) => dataOb.purchase_order_id.po_number },
-        { dataType: "string", property: "payment_type" },
-        { dataType: "string", property: "items_subtotal" },
-        { dataType: "string", property: "extra_costs_total" },
-        { dataType: "string", property: "grand_total" }
-    ];
-
 
     let tableBodyElementReceiveNote = document.querySelector("#receiveNoteTable");
     fillDataIntoTable(tableBodyElementReceiveNote, receiveNote, displayPropertyReceiveNote, refileReceive, deleteReceive, printEmployee);
@@ -803,3 +803,17 @@ const refreshpurchaseorderForm = () => {
     purchaseorder = new Object();
 
 }
+
+setupTableSearch(
+    "#grnSearch",
+    () => receiveNote,
+    displayPropertyReceiveNote,
+    (list) => fillDataIntoTable(
+        document.querySelector("#receiveNoteTable"),
+        list,
+        displayPropertyReceiveNote,
+        refileReceive,
+        deleteReceive,
+        printEmployee
+    )
+);

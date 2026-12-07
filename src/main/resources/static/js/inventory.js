@@ -3,14 +3,8 @@ window.addEventListener("load", () => {
 })
 
 
-//meken table eka refresh karanawa
-const refreshTable = () => {
-
-    inventory = new Array();
-    inventory = getAjaxGetRequest("/inventory/alldata");
-
-
-    let displayPropertyListsinventory = [
+inventory = new Array();
+let displayPropertyListsinventory = [
     { dataType: "function", property: (dataOb) => dataOb.item ? dataOb.item.category : "" },
     { dataType: "function", property: (dataOb) => dataOb.item ? dataOb.item.name : "" },
     { dataType: "string", property: "quantity" },
@@ -18,25 +12,51 @@ const refreshTable = () => {
 ];
 
 
+//meken table eka refresh karanawa
+const refreshTable = () => {
+
+    inventory = getAjaxGetRequest("/inventory/alldata");
+
+
+
+
+
     let tableBodyElementlistinventory = document.querySelector("#inventorytable");
-    fillDataIntoTable(tableBodyElementlistinventory, inventory, displayPropertyListsinventory, refileEmployee, deleteEmployee, printEmployee);
+    fillDataIntoTable(tableBodyElementlistinventory, inventory, displayPropertyListsinventory, refileInventory, deleteInventory, printInventory);
 
 
 
 }
 
+
+
+setupTableSearch(
+    "#searchinventory",
+    () => inventory,
+    displayPropertyListsinventory,
+    (list) => fillDataIntoTable(
+        document.querySelector("#inventorytable"),
+        list,
+        displayPropertyListsinventory,
+        refileInventory,
+        deleteInventory,
+        printInventory
+    )
+);
+
+
 //define function for refileemployee employee records
-const refileEmployee = (dataOb) => {
+const refileInventory = (dataOb) => {
 
 }
 
 //define function for print employee records
-const printEmployee = (dataOb) => {
+const printInventory = (dataOb) => {
 
 }
 
 //define function for deleete employee records
-const deleteEmployee = (dataOb) => {
+const deleteInventory = (dataOb) => {
     employe = dataOb;
     let userConfirm = window.confirm("are you sure to delete ");
 
